@@ -16,7 +16,7 @@ Users can create discussion rooms, participate in conversations, browse topics, 
 * REST API built with Django REST Framework
 * JWT authentication for API access
 * OpenAPI / Swagger documentation
-* Role-based permissions and access control
+* Host-only edit and delete permissions on rooms
 
 ## Tech Stack
 
@@ -96,11 +96,10 @@ The REST API includes:
 
 * JWT Authentication
 * Room CRUD endpoints
-* Message endpoints
 * User endpoints
 * Search and filtering
 * Pagination
-* Permission-based access control
+* Object-level permissions (only a room's host can edit or delete it)
 * Auto-generated Swagger documentation
 
 ## Key Concepts Explored
@@ -131,7 +130,7 @@ Clone the repository:
 
 ```bash
 git clone https://github.com/Anubhav343/Companion-Real-Time-Messaging-and-API-Integration
-cd companion
+cd Companion-Real-Time-Messaging-and-API-Integration
 ```
 
 Create and activate a virtual environment:
@@ -146,7 +145,9 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Create a `.env` file and configure the required environment variables.
+Copy `.env.example` to `.env` and fill in the values. `CLOUDINARY_URL` is optional: if it is set, uploaded avatars are stored on Cloudinary, otherwise they go to the local `media/` folder.
+
+Start a Redis server. The WebSocket channel layer needs it (`REDIS_URL` defaults to `redis://127.0.0.1:6379`).
 
 Run migrations:
 

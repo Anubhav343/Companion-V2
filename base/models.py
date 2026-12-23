@@ -1,4 +1,5 @@
 from django.db import models
+from django.templatetags.static import static
 
 from django.contrib.auth.models import AbstractUser
 
@@ -14,11 +15,14 @@ class User(AbstractUser):
 
     @property
     def avatar_url(self):
+        # The default avatar is a static file, not an uploaded file in media
+        # storage (which may be Cloudinary), so it must not go through .url.
+        if not self.avatar or self.avatar.name == 'avatar.svg':
+            return static('images/avatar.svg')
         try:
-            url = self.avatar.url
-        except:
-            url = '/media/avatar.svg' 
-        return url
+            return self.avatar.url
+        except Exception:
+            return static('images/avatar.svg')
 
 class Topic(models.Model):
     name = models.CharField(max_length=200)
